@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Tankless Water Heater Service — Cal-Can Plumbing & Heating</title>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+  :root{
+    --navy:#0c1c2c;
+    --navy-mid:#12283d;
+    --teal:#1fb6c9;
+    --copper:#c17a3d;
+    --paper:#f3f1ec;
+    --ink:#0c1c2c;
+    --mute:#5c6b78;
+    --danger:#d64545;
+    --warn:#e0a52a;
+    --ok:#2f9e6a;
+    --radius:14px;
+    --shadow:0 10px 30px rgba(0,0,0,.25);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--paper);color:var(--ink);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent;}
+  .hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-mid) 100%);color:#fff;padding:28px 20px 34px;position:relative;overflow:hidden;}
+  .hero::after{content:'';position:absolute;right:-40px;top:-40px;width:220px;height:220px;border:2px solid rgba(31,182,201,.15);border-radius:50%;}
+  .hero::before{content:'';position:absolute;right:20px;top:60px;width:130px;height:130px;border:2px solid rgba(193,122,61,.18);border-radius:50%;}
+  .brand{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--teal);font-weight:700;}
+  .h-title{font-size:26px;font-weight:800;margin-top:6px;letter-spacing:-.3px;}
+  .h-sub{font-size:13px;color:#9fb2c2;margin-top:4px;}
+
+  .content{max-width:640px;margin:-14px auto 40px;padding:0 16px;}
+  .card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden;border:1px solid #e4e0d6;}
+  .card-head{padding:16px 18px 6px;display:flex;align-items:center;gap:10px;}
+  .card-num{width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--teal);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .card-title{font-size:15px;font-weight:800;color:var(--navy);letter-spacing:-.2px;}
+  .card-body{padding:6px 18px 18px;}
+
+  label.field{display:block;font-size:11px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.6px;margin:12px 0 5px;}
+  input[type=text],input[type=date],input[type=number],input[type=tel],textarea,select{width:100%;border:1.5px solid #dedad0;border-radius:9px;padding:10px 12px;font-size:14px;font-family:inherit;color:var(--ink);background:#fafaf8;}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal);}
+  textarea{resize:vertical;min-height:64px;}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+
+  .chip-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;}
+  .chip{border:1.5px solid #dedad0;background:#fafaf8;border-radius:20px;padding:8px 14px;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer;user-select:none;transition:.15s;}
+  .chip.active{background:var(--navy);border-color:var(--navy);color:#fff;}
+
+  .radio-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;}
+  .radio-opt{border:1.5px solid #dedad0;border-radius:9px;padding:9px 10px;font-size:13px;font-weight:600;text-align:center;cursor:pointer;background:#fafaf8;}
+  .radio-opt.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+  .radio-opt.active.ok{background:var(--ok);border-color:var(--ok);}
+  .radio-opt.active.warn{background:var(--warn);border-color:var(--warn);}
+  .radio-opt.active.danger{background:var(--danger);border-color:var(--danger);}
+
+  .section-sub{font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--copper);margin:16px 0 4px;}
+  .check-row{padding:10px 0;border-bottom:1px solid #eee9dc;}
+  .check-row:last-child{border-bottom:none;}
+  .check-name{font-size:13.5px;font-weight:600;margin-bottom:7px;}
+  .status-group{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+  .st-btn{text-align:center;padding:8px 2px;border-radius:8px;border:1.5px solid #dedad0;font-size:11.5px;font-weight:700;cursor:pointer;background:#fafaf8;color:var(--mute);user-select:none;}
+  .st-btn.ok.active{background:var(--ok);border-color:var(--ok);color:#fff;}
+  .st-btn.attn.active{background:var(--warn);border-color:var(--warn);color:#fff;}
+  .st-btn.fail.active{background:var(--danger);border-color:var(--danger);color:#fff;}
+  .st-btn.na.active{background:#8a97a3;border-color:#8a97a3;color:#fff;}
+  .check-note{margin-top:7px;display:none;}
+  .check-note.show{display:block;}
+  .bulk-btn{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:var(--navy);background:rgba(31,182,201,.1);border:1.5px solid var(--teal);border-radius:8px;padding:7px 12px;cursor:pointer;}
+  .progress-note{font-size:12px;color:var(--mute);margin-top:8px;}
+
+  .add-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:11px;margin-top:4px;border:1.5px dashed var(--teal);border-radius:10px;background:rgba(31,182,201,.06);color:var(--navy);font-weight:700;font-size:13px;cursor:pointer;}
+  .part-row{border:1.5px solid #eee9dc;border-radius:11px;padding:10px;margin-bottom:10px;background:#fdfcf9;position:relative;}
+  .part-row .remove-row{position:absolute;top:6px;right:8px;background:none;border:none;color:#b9b2a0;font-size:16px;cursor:pointer;}
+  .part-grid{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-right:22px;}
+
+  .photo-row{display:flex;gap:10px;align-items:flex-start;border:1.5px solid #eee9dc;border-radius:11px;padding:10px;margin-bottom:10px;background:#fdfcf9;}
+  .photo-thumb{width:62px;height:62px;border-radius:8px;background:#e9e5d9;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:22px;overflow:hidden;}
+  .photo-thumb img{width:100%;height:100%;object-fit:cover;}
+  .photo-fields{flex:1;}
+  .photo-fields input{margin-bottom:6px;}
+  .remove-photo{background:none;border:none;color:#b9b2a0;font-size:16px;cursor:pointer;}
+
+  canvas.sig-pad{width:100%;height:130px;border:1.5px dashed #cfc8b8;border-radius:10px;background:#fdfcf9;touch-action:none;}
+  .sig-actions{display:flex;justify-content:flex-end;margin-top:6px;}
+  .clear-sig{font-size:11px;color:var(--mute);background:none;border:none;text-decoration:underline;cursor:pointer;}
+
+  .submit-btn{width:100%;padding:16px;background:linear-gradient(135deg,var(--teal),#14939f);color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:800;letter-spacing:.2px;cursor:pointer;box-shadow:0 8px 20px rgba(31,182,201,.35);margin-top:6px;}
+  .submit-btn:active{transform:scale(.98);}
+  .submit-btn:disabled{opacity:.6;}
+  .status-msg{text-align:center;font-size:13px;margin-top:10px;color:var(--mute);}
+  .footer{text-align:center;padding:24px 16px;color:#8a8a80;font-size:11.5px;}
+  .footer b{color:var(--navy);}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="brand">Cal-Can Plumbing &amp; Heating</div>
+  <div class="h-title">Tankless Water Heater Service</div>
+  <div class="h-sub">Flush • Descale • Annual Service Checklist</div>
+</div>
+
+<div class="content">
+
+  <!-- 1 CUSTOMER -->
+  <div class="card">
+    <div class="card-head"><div class="card-num">1</div><div class="card-title">Customer &amp; Job</div></div>
+    <div class="card-body">
+      <label class="field">Customer</label><input type="text" id="customer">
+      <label class="field">Property Address</label><input type="text" id="address">
+      <div class="row2">
+        <div><label class="field">City</label><input type="text" id="city"></div>
+        <div><label class="field">Phone</label><input type="tel" id="phone"></div>
+      </div>
+      <div class="row3">
+        <div><label class="field">Date</label><input type="date" id="date"></div>
+        <div><label class="field">Job # (CC#)</label><input type="text" id="workOrder" placeholder="CC#"></div>
+        <div><label class="field">Technician</label><input type="text" id="technician"></div>
+      </div>
+      <label class="field">Service Type</label>
+      <div class="chip-grid" id="serviceChips">
+        <div class="chip" data-val="Annual Flush &amp; Service">Annual Flush &amp; Service</div>
+        <div class="chip" data-val="Descale Only">Descale Only</div>
+        <div class="chip" data-val="Service Plan Visit">Service Plan Visit</div>
+        <div class="chip" data-val="No Hot Water Call">No Hot Water Call</div>
+        <div class="chip" data-val="Error Code Call">Error Code Call</div>
+        <div class="chip" data-val="New Owner Inspection">New Owner Inspection</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2 EQUIPMENT -->
+  <div class="card">
+    <div class="card-head"><div class="card-num">2</div><div class="card-title">Equipment</div></div>
+    <div class="card-body">
+      <div class="row2">
+        <div><label class="field">Make</label><input type="text" id="make" placeholder="e.g. Navien, Rinnai"></div>
+        <div><label class="field">Model #</label><input type="text" id="model"></div>
+      </div>
+      <div class="row2">
+        <div><label class="field">Serial #</label><input type="text" id="serial"></div>
+        <div><label class="field">Approx. Age (yrs)</label><input type="text" id="age"></div>
+      </div>
+      <div class="row2">
+        <div><label class="field">Max Input (BTU/h)</label><input type="text" id="btu"></div>
+        <div><label class="field">Location</label><input type="text" id="unitLocation" placeholder="e.g. Mechanical room"></div>
+      </div>
+      <label class="field">Fuel</label>
+      <div class="chip-grid" id="fuelChips">
+        <div class="chip" data-val="Natural Gas">Natural Gas</div>
+        <div class="chip" data-val="Propane">Propane</div>
+      </div>
+      <label class="field">Type</label>
+      <div class="chip-grid" id="typeChips">
+        <div class="chip" data-val="Condensing">Condensing</div>
+        <div class="chip" data-val="Non-Condensing">Non-Condensing</div>
+        <div class="chip" data-val="Combi (heat + DHW)">Combi (heat + DHW)</div>
+      </div>
+      <label class="field">Isolation (Service) Valve Kit</label>
+      <div class="chip-grid" id="isoKitChips">
+        <div class="chip" data-val="Installed">Installed</div>
+        <div class="chip" data-val="Not installed">Not installed</div>
+      </div>
+      <label class="field">Recirculation</label>
+      <div class="chip-grid" id="recircChips">
+        <div class="chip" data-val="None">None</div>
+        <div class="chip" data-val="Built-in pump">Built-in pump</div>
+        <div class="chip" data-val="External pump">External pump</div>
+      </div>
+      <label class="field">Water Treatment</label>
+      <div class="chip-grid" id="treatChips">
+        <div class="chip" data-val="None">None</div>
+        <div class="chip" data-val="Softener">Softener</div>
+        <div class="chip" data-val="Scale inhibitor">Scale inhibitor</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 SAFETY -->
+  <div class="card">
+    <div class="card-head"><div class="card-num">3</div><div class="card-title">Safety Checks</div></div>
+    <div class="card-body">
+      <div class="row2">
+        <div><label class="field">CO in Room (ppm)</label><input type="number" id="coRoom" placeholder="0"></div>
+        <div><label class="field">CO in Flue, air-free (ppm)</label><input type="number" id="coFlue" placeholder="0"></div>
+      </div>
+      <div id="safetyList"></div>
+    </div>
+  </div>
+
+  <!-- 4 FLUSH -->
+  <div class="card">
+    <div class="card-head"><div class="card-num">4</div><div class="card-title">Flush &amp; Descale</div></div>
+    <div class="card-body">
+      <label class="field">Descaling Solution</label>
+      <div class="chip-grid" id="solutionChips">
+        <div class="chip" data-val="Manufacturer descaler">Manufacturer descaler</div>
+        <div class="chip" data-val="White vinegar">White vinegar</div>
+        <div class="chip" data-val="Other descaler">Other</div>
+        <div class="chip" data-val="Not flushed">Not flushed</div>
+      </div>
+      <div class="row3">
+        <div><label class="field">Amount (L)</label><input type="number" id="solAmount" placeholder="15"></div>
+        <div><label class="field">Circ. (min)</label><input type="number" id="circMin" placeholder="60"></div>
+        <div><label class="field">Rinse (min)</label><input type="number" id="rinseMin" placeholder="5"></div>
+      </div>
+      <label class="field">Solution After Flush</label>
+      <div class="radio-grid" id="afterGrid">
+        <div class="radio-opt ok" data-val="Clear — little scale">Clear — little scale</div>
+        <div class="radio-opt warn" data-val="Cloudy — moderate scale">Cloudy — moderate scale</div>
+        <div class="radio-opt danger" data-val="Heavy scale / debris">Heavy scale / debris</div>
+        <div class="radio-opt" data-val="Not observed">Not observed</div>
+      </div>
+      <label class="field" style="margin-top:14px;">Inlet Water Filter Screen</label>
+      <div class="radio-grid" id="filterGrid">
+        <div class="radio-opt ok" data-val="Clean">Clean</div>
+        <div class="radio-opt ok" data-val="Cleaned">Cleaned</div>
+        <div class="radio-opt ok" data-val="Replaced">Replaced</div>
+        <div class="radio-opt danger" data-val="Damaged — needs replacing">Damaged — replace</div>
+      </div>
+      <label class="field" style="margin-top:14px;">Next Flush Interval</label>
+      <div class="chip-grid" id="intervalChips">
+        <div class="chip" data-val="6">6 months</div>
+        <div class="chip active" data-val="12">12 months</div>
+        <div class="chip" data-val="24">24 months</div>
+      </div>
+      <div class="progress-note">Next flush due: <b id="nextDue">—</b></div>
+    </div>
+  </div>
+
+  <!-- 5 CHECKLIST -->
+  <div class="card">
+    <div class="card-head"><div class="card-num">5</div><div class="card-title">Service Checklist</div></div>
+    <div class="card-body">
+      <div><span class="bulk-btn" onclick="markAllOk()">Mark all unchecked items OK</span></div>
+      <div class="progress-note" id="progressNote">0 items checked</div>
+      <div id="checkList"></div>
+    </div>
+  </div>
+
+  <!-- 6 MEASUREMENTS -->
+  <div class="card">
+    <div class="card-head"><div class="card-num">6</div><div class="card-title">Operating Measurements</div></div>
+    <div class="card-body">
+      <div class="row2">
+        <div><label class="field">Inlet Water Temp (°C)</label><input type="text" id="inTemp" inputmode="decimal"></div>
+        <div><label class="field">Outlet Water Temp (°C)</label><input type="text" id="outTemp" inputmode="decimal"></div>
+      </div>
+      <div class="row2">
+        <div><label class="field">Temp Rise (°C)</label><input type="text" id="tempRise" placeholder="Auto" readonly></div>
+        <div><label class="field">Set Temperature (°C)</label><input type="text" id="setTemp" inputmode="decimal"></div>
+      </div>
+      <div class="row2">
+        <div><label class="field">Flow at Test (L/min)</label><input type="text" id="flow" inputmode="decimal"></div>
+        <div><label class="field">Water Pressure (psi)</label><input type="text" id="waterPsi" inputmode="decimal"></div>
+      </div>
+      <div class="row2">
+        <div><label class="field">Static Gas Press. (in. w.c.)</label><input type="text" id="staticGas" inputmode="decimal"></div>
+        <div><label class="field">Gas Press. at Max Fire (in. w.c.)</label><input type="text" id="dynGas" inputmode="decimal"></div>
+      </div>
+      <div class="row2">
+        <div><label class="field">Water Hardness (gpg)</label><input type="text" id="hardness" inputmode="decimal" placeholder="Optional"></div>
+        <div><label class="field">Error Codes Found</label><input type="text" id="errorCodes" placeholder="e.g. E003 or none"></div>
+      </div>
+      <div id="measWarn" class="progress-note" style="color:var(--danger);font-weight:700;"></div>
+    </div>
+  </div>
+
+  <!-- 7 PARTS -->
+  <div class="card">
+    <div class="card-head"><div class="card-num">7</div><div class="card-title">Work Performed &amp; Parts</div></div>
+    <div class="card-body">
+      <label class="field">Work Performed</label>
+      <textarea id="workDone" placeholder="Flushed and descaled, cleaned inlet filter and air intake screen, etc."></textarea>
+      <label class="field">Parts Replaced</label>
+      <div id="partsBody"><div class="add-btn" onclick="addPart()">+ Add Part</div></div>
+    </div>
+  </div>
+
+  <!-- 8 CONDITION + RECS -->
+  <div class="card">
+    <div class="card-head"><div class="card-num">8</div><div class="card-title">Overall Condition &amp; Recommendations</div></div>
+    <div class="card-body">
+      <label class="field">Overall Condition</label>
+      <div class="radio-grid" id="conditionGrid">
+        <div class="radio-opt ok" data-val="Excellent">Excellent</div>
+        <div class="radio-opt ok" data-val="Good">Good</div>
+        <div class="radio-opt warn" data-val="Fair — Monitor">Fair — Monitor</div>
+        <div class="radio-opt danger" data-val="Poor — Repairs Needed">Poor — Repairs Needed</div>
+      </div>
+      <label class="field" style="margin-top:14px;">Unit Status at Departure</label>
+      <div class="radio-grid" id="statusGrid">
+        <div class="radio-opt ok" data-val="Operating Normally">Operating Normally</div>
+        <div class="radio-opt warn" data-val="Operating — Needs Follow-up">Operating — Needs Follow-up</div>
+        <div class="radio-opt danger" data-val="Shut Down — Unsafe">Shut Down — Unsafe</div>
+      </div>
+      <label class="field">Recommendations</label>
+      <div class="chip-grid" id="recChips">
+        <div class="chip" data-val="No action required">No action required</div>
+        <div class="chip" data-val="Install isolation valve kit">Install isolation valve kit</div>
+        <div class="chip" data-val="Water softener / scale treatment">Water softener / scale treatment</div>
+        <div class="chip" data-val="Flush more often">Flush more often</div>
+        <div class="chip" data-val="Install PRV (high water pressure)">Install PRV (high pressure)</div>
+        <div class="chip" data-val="Repair recommended">Repair recommended</div>
+        <div class="chip" data-val="Replacement should be budgeted">Replacement should be budgeted</div>
+        <div class="chip" data-val="Enroll in service plan">Enroll in service plan</div>
+      </div>
+      <label class="field">Comments</label>
+      <textarea id="recComments"></textarea>
+    </div>
+  </div>
+
+  <!-- PHOTOS NOTE -->
+  <div class="card">
+    <div class="card-body" style="padding:16px 18px;">
+      <div style="font-size:14px;font-weight:800;color:var(--navy);">📷 Photos</div>
+      <div style="font-size:13px;color:var(--mute);margin-top:4px;line-height:1.5;">Send all job photos to WhatsApp, labelled with the job # (CC#). Include the data plate and the flush solution after circulating.</div>
+    </div>
+  </div>
+
+  <!-- 9 TECH SIGN -->
+  <div class="card">
+    <div class="card-head"><div class="card-num">9</div><div class="card-title">Technician Declaration</div></div>
+    <div class="card-body">
+      <p style="font-size:12.5px;color:var(--mute);line-height:1.5;">I certify that the service described above was performed and that the readings recorded are accurate at the time of service.</p>
+      <label class="field">Technician Name</label><input type="text" id="techName">
+      <label class="field">Signature</label>
+      <canvas class="sig-pad" id="techSig"></canvas>
+      <div class="sig-actions"><button class="clear-sig" onclick="clearSig('techSig')">Clear signature</button></div>
+      <label class="field">Date</label><input type="date" id="techDate">
+    </div>
+  </div>
+
+  <!-- 10 CUSTOMER SIGN -->
+  <div class="card">
+    <div class="card-head"><div class="card-num">10</div><div class="card-title">Customer Acknowledgement</div></div>
+    <div class="card-body">
+      <p style="font-size:12.5px;color:var(--mute);line-height:1.5;">I acknowledge the service described above was completed and that any recommendations have been explained to me.</p>
+      <label class="field">Customer Name</label><input type="text" id="custName">
+      <label class="field">Signature</label>
+      <canvas class="sig-pad" id="custSig"></canvas>
+      <div class="sig-actions"><button class="clear-sig" onclick="clearSig('custSig')">Clear signature</button></div>
+      <label class="field">Date</label><input type="date" id="custDate">
+    </div>
+  </div>
+
+  <button class="submit-btn" onclick="submitReport()">Submit Service Report</button>
+  <div class="status-msg" id="statusMsg"></div>
+</div>
+
+<div class="footer">
+  <b>CAL-CAN PLUMBING &amp; HEATING</b><br>
+  Professional Plumbing • Heating • Drainage • Commercial • Residential
+</div>
+<script>
+// ====== CONFIG ======
+// Same EmailJS account and Cal-Can template as the furnace app.
+const CONFIG = {
+  EMAILJS_SERVICE_ID: "service_trpdmd3",
+  EMAILJS_TEMPLATE_ID: "template_trguxwu",
+  EMAILJS_PUBLIC_KEY: "b2h_fLAzlI7hw6cmA",
+  OFFICE_EMAIL: "info@cal-canplumbing.com",
+  // Max email size EmailJS will accept (free plan = 50 KB).
+  MAX_EMAIL_KB: 46
+};
+emailjs.init(CONFIG.EMAILJS_PUBLIC_KEY);
+
+// ====== CHECKLIST DEFINITIONS ======
+const SAFETY_ITEMS = [
+  "Gas leak test at all connections (no leaks found)",
+  "Vent and intake pipes intact, supported, sealed",
+  "Vent / intake terminations clear (snow, ice, debris)",
+  "Pressure relief valve installed, discharge piped correctly",
+  "Clearance to combustibles OK",
+  "CO detector present and tested",
+  "Power off and gas closed before opening unit"
+];
+const CHECK_SECTIONS = [
+  {title:"Flush Procedure", items:[
+    "Isolation valves closed, pressure relieved",
+    "Descaler circulated for full time",
+    "Rinsed with clean water",
+    "Purge valves closed, caps and gaskets reinstalled",
+    "Air purged from lines before firing"
+  ]},
+  {title:"Water Side", items:[
+    "Inlet water filter screen cleaned",
+    "No leaks at unit, valves or unions",
+    "Flow sensor activates at low flow",
+    "Pressure relief valve operation",
+    "Recirculation pump and settings (if equipped)",
+    "Freeze protection operating"
+  ]},
+  {title:"Combustion & Burner", items:[
+    "Ignition smooth, flame stable",
+    "Combustion fan operation",
+    "Air intake filter / screen cleaned",
+    "Heat exchanger visual (no corrosion or soot)"
+  ]},
+  {title:"Controls & Condensate", items:[
+    "Error code history reviewed and cleared",
+    "Electrical connections tight, no burnt wires",
+    "Controller / display operation",
+    "Condensate trap cleaned and primed (condensing)",
+    "Condensate neutralizer media condition",
+    "Unit mounting secure, cabinet sealed"
+  ]}
+];
+const STATUSES = [
+  {k:"ok", label:"OK", val:"OK"},
+  {k:"attn", label:"Attn", val:"Needs Attention"},
+  {k:"fail", label:"Fail", val:"Fail"},
+  {k:"na", label:"N/A", val:"N/A"}
+];
+let itemCounter = 0;
+const itemRegistry = [];
+
+function buildItem(name, group, container){
+  const id = 'it'+(itemCounter++);
+  itemRegistry.push({id, name, group});
+  const row = document.createElement('div');
+  row.className = 'check-row';
+  row.id = id;
+  row.innerHTML = `<div class="check-name">${name}</div>
+    <div class="status-group">${STATUSES.map(s=>`<div class="st-btn ${s.k}" data-val="${s.val}" onclick="setStatus('${id}',this)">${s.label}</div>`).join('')}</div>
+    <input type="text" class="check-note" placeholder="Note (what did you find?)">`;
+  container.appendChild(row);
+}
+function setStatus(id, btn){
+  const row = document.getElementById(id);
+  row.querySelectorAll('.st-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const note = row.querySelector('.check-note');
+  const val = btn.dataset.val;
+  note.classList.toggle('show', val==='Needs Attention' || val==='Fail');
+  updateProgress();
+}
+function markAllOk(){
+  itemRegistry.forEach(it=>{
+    const row = document.getElementById(it.id);
+    if(!row.querySelector('.st-btn.active')) setStatus(it.id, row.querySelector('.st-btn.ok'));
+  });
+}
+function updateProgress(){
+  const done = itemRegistry.filter(it=>document.querySelector('#'+it.id+' .st-btn.active')).length;
+  document.getElementById('progressNote').textContent = done+' of '+itemRegistry.length+' items checked';
+}
+(function(){
+  const safety = document.getElementById('safetyList');
+  SAFETY_ITEMS.forEach(n=>buildItem(n,'Safety',safety));
+  const list = document.getElementById('checkList');
+  CHECK_SECTIONS.forEach(sec=>{
+    const h = document.createElement('div');
+    h.className = 'section-sub';
+    h.textContent = sec.title;
+    list.appendChild(h);
+    sec.items.forEach(n=>buildItem(n, sec.title, list));
+  });
+  updateProgress();
+})();
+
+// ====== TOGGLES ======
+function initToggle(id, single, onChange){
+  document.querySelectorAll('#'+id+' .chip, #'+id+' .radio-opt').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      if(single){
+        document.querySelectorAll('#'+id+' .chip, #'+id+' .radio-opt').forEach(o=>o.classList.remove('active'));
+        el.classList.add('active');
+      } else {
+        el.classList.toggle('active');
+      }
+      if(onChange) onChange();
+    });
+  });
+}
+initToggle('serviceChips', false);
+initToggle('recChips', false);
+initToggle('fuelChips', true);
+initToggle('typeChips', true);
+initToggle('isoKitChips', true, autoRecs);
+initToggle('recircChips', true);
+initToggle('treatChips', true);
+initToggle('solutionChips', true);
+initToggle('afterGrid', true, autoRecs);
+initToggle('filterGrid', true);
+initToggle('intervalChips', true, updateNextDue);
+initToggle('conditionGrid', true);
+initToggle('statusGrid', true);
+function activeVals(id){ return Array.from(document.querySelectorAll('#'+id+' .active')).map(e=>e.dataset.val); }
+function activeOne(id){ const e = document.querySelector('#'+id+' .active'); return e ? e.dataset.val : ''; }
+function setChip(groupId, val, on){
+  const el = document.querySelector('#'+groupId+' [data-val="'+val+'"]');
+  if(el) el.classList.toggle('active', on);
+}
+
+// Suggest recommendations from what the tech found (tech can still untick them).
+function autoRecs(){
+  if(activeOne('isoKitChips')==='Not installed') setChip('recChips','Install isolation valve kit',true);
+  if(activeOne('afterGrid')==='Heavy scale / debris'){
+    setChip('recChips','Water softener / scale treatment',true);
+    setChip('recChips','Flush more often',true);
+  }
+  const psi = num('waterPsi');
+  if(psi!==null && psi>80) setChip('recChips','Install PRV (high water pressure)',true);
+}
+
+// ====== DATES ======
+// Local date (valueAsDate uses UTC, which made evening reports show the next day).
+function localISO(d){ const z = n=>String(n).padStart(2,'0'); return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate()); }
+function updateNextDue(){
+  const base = v('date');
+  const months = parseInt(activeOne('intervalChips')||'12',10);
+  if(!base){ document.getElementById('nextDue').textContent='—'; return ''; }
+  const [y,m,dd] = base.split('-').map(Number);
+  const d = new Date(y, m-1+months, dd);
+  const label = d.toLocaleDateString('en-CA',{year:'numeric',month:'long'});
+  document.getElementById('nextDue').textContent = label;
+  return label;
+}
+
+// ====== MEASUREMENTS ======
+function num(id){ const s=v(id).replace(',', '.'); if(s==='') return null; const n=parseFloat(s); return isNaN(n)?null:n; }
+function measWarnings(){
+  const w = [];
+  const co = num('coRoom');
+  if(co!==null && co>=9) w.push('CO in room is '+co+' ppm — find the source before leaving.');
+  const set = num('setTemp');
+  if(set!==null && set>49) w.push('Set temp over 49 °C — scald risk. Confirm a mixing valve is installed.');
+  const psi = num('waterPsi');
+  if(psi!==null && psi>80) w.push('Water pressure over 80 psi — PRV recommended.');
+  return w;
+}
+function updateMeas(){
+  const a=num('inTemp'), b=num('outTemp');
+  document.getElementById('tempRise').value = (a!==null && b!==null) ? (Math.round((b-a)*10)/10).toString() : '';
+  document.getElementById('measWarn').innerHTML = measWarnings().map(esc).join('<br>');
+  autoRecs();
+}
+['inTemp','outTemp','setTemp','waterPsi','coRoom'].forEach(id=>document.getElementById(id).addEventListener('input', updateMeas));
+document.getElementById('date').addEventListener('change', updateNextDue);
+
+// ====== PARTS ======
+let partCount = 0;
+function addPart(){
+  partCount++;
+  const id = 'pt'+partCount;
+  const div = document.createElement('div');
+  div.className = 'part-row';
+  div.id = id;
+  div.innerHTML = `<button class="remove-row" onclick="document.getElementById('${id}').remove()">✕</button>
+    <div class="part-grid">
+      <input type="text" class="pt-name" placeholder="Part (e.g. Inlet filter screen)">
+      <input type="text" class="pt-qty" placeholder="Qty">
+    </div>`;
+  const body = document.getElementById('partsBody');
+  body.insertBefore(div, body.lastElementChild);
+}
+
+// ====== SIGNATURES ======
+function setupSig(canvasId){
+  const canvas = document.getElementById(canvasId);
+  const ctx = canvas.getContext('2d');
+  const ratio = window.devicePixelRatio || 1;
+  canvas.width = canvas.offsetWidth*ratio;
+  canvas.height = canvas.offsetHeight*ratio;
+  ctx.scale(ratio, ratio);
+  ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.strokeStyle = '#0c1c2c';
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0,0,canvas.offsetWidth,canvas.offsetHeight);
+  let drawing=false, last=null;
+  function pos(e){ const r=canvas.getBoundingClientRect(); const t=e.touches?e.touches[0]:e; return {x:t.clientX-r.left,y:t.clientY-r.top}; }
+  function start(e){ drawing=true; last=pos(e); e.preventDefault(); }
+  function move(e){ if(!drawing) return; const p=pos(e); ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(p.x,p.y); ctx.stroke(); last=p; e.preventDefault(); }
+  function end(){ drawing=false; }
+  canvas.addEventListener('mousedown',start); canvas.addEventListener('mousemove',move);
+  canvas.addEventListener('mouseup',end); canvas.addEventListener('mouseleave',end);
+  canvas.addEventListener('touchstart',start,{passive:false});
+  canvas.addEventListener('touchmove',move,{passive:false});
+  canvas.addEventListener('touchend',end);
+}
+setupSig('techSig'); setupSig('custSig');
+// Small JPEG signatures keep the email under EmailJS's 50 KB limit.
+function sigData(id){
+  const src = document.getElementById(id);
+  const w = 300, h = Math.round(300*src.height/src.width) || 70;
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0,0,w,h);
+  ctx.drawImage(src,0,0,w,h);
+  return c.toDataURL('image/jpeg', 0.6);
+}
+function clearSig(id){
+  const c=document.getElementById(id), ctx=c.getContext('2d');
+  ctx.clearRect(0,0,c.width,c.height);
+  ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,c.offsetWidth,c.offsetHeight);
+}
+
+// ====== EMAIL ======
+function v(id){ return (document.getElementById(id).value||'').trim(); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function dash(s){ return s ? esc(s) : '<span style="color:#bbb;">—</span>'; }
+
+function collectChecks(){
+  return itemRegistry.map(it=>{
+    const row = document.getElementById(it.id);
+    const act = row.querySelector('.st-btn.active');
+    return {group:it.group, name:it.name, status: act?act.dataset.val:'', note:row.querySelector('.check-note').value.trim()};
+  });
+}
+const STATUS_STYLE = {
+  'OK':['#e8f5e9','#2f9e6a'],
+  'Needs Attention':['#fff3d6','#b7791f'],
+  'Fail':['#fdeaea','#d64545'],
+  'N/A':['#eef1f4','#7b8894'],
+  '':['#f5f5f5','#aaa']
+};
+function badge(status){
+  const [bg,fg] = STATUS_STYLE[status]||STATUS_STYLE[''];
+  return `<span style="background:${bg};color:${fg};padding:2px 9px;border-radius:10px;font-weight:700;font-size:11px;">${status||'Not checked'}</span>`;
+}
+function head(t){ return `<div style="font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#c17a3d;margin:22px 0 10px;">${t}</div>`; }
+function box(inner){ return `<div style="font-size:13px;line-height:1.9;color:#333;background:#faf9f7;border-radius:8px;padding:12px 16px;">${inner}</div>`; }
+function pairTable(rows){
+  rows = rows.filter(m=>m[1]);
+  if(!rows.length) return '<div style="color:#bbb;font-size:12px;">Nothing recorded.</div>';
+  return `<table style="width:100%;border-collapse:collapse;">${
+    rows.reduce((acc,m,i)=>{ if(i%2===0) acc.push([]); acc[acc.length-1].push(m); return acc; },[]).map(pair=>`<tr>${pair.map(m=>`<td style="padding:6px 8px;width:50%;font-size:12.5px;border-bottom:1px solid #f0f0f0;"><span style="color:#999;font-size:10px;text-transform:uppercase;letter-spacing:.8px;display:block;">${m[0]}</span><b>${esc(m[1])}</b></td>`).join('')}${pair.length<2?'<td></td>':''}</tr>`).join('')
+  }</table>`;
+}
+
+function buildEmailHTML(d){
+  const flagged = d.checks.filter(c=>c.status==='Needs Attention'||c.status==='Fail');
+  const failed = d.checks.filter(c=>c.status==='Fail');
+  const checked = d.checks.filter(c=>c.status).length;
+
+  const extraFlags = d.warnings.slice();
+  if(d.isoKit==='Not installed') extraFlags.push('No isolation valve kit — unit cannot be flushed properly.');
+  if(d.afterFlush==='Heavy scale / debris') extraFlags.push('Heavy scale in flush solution — water treatment recommended.');
+  if(d.filter.startsWith('Damaged')) extraFlags.push('Inlet filter screen damaged — needs replacing.');
+
+  const flagHtml = (flagged.length || extraFlags.length)
+    ? extraFlags.map(w=>`<div style="padding:8px 0;border-bottom:1px solid #f0e3c8;font-size:13px;">${badge('Needs Attention')} &nbsp;<b>${esc(w)}</b></div>`).join('')
+      + flagged.map(c=>`<div style="padding:8px 0;border-bottom:1px solid #f0e3c8;font-size:13px;">${badge(c.status)} &nbsp;<b>${esc(c.name)}</b>${c.note?`<div style="color:#555;margin:4px 0 0 0;font-size:12px;">${esc(c.note)}</div>`:''}</div>`).join('')
+    : `<div style="font-size:13px;color:#2f9e6a;font-weight:700;">No items flagged — all checked items passed.</div>`;
+
+  const groups = ['Safety', ...CHECK_SECTIONS.map(s=>s.title)];
+  const listHtml = groups.map(g=>{
+    const rows = d.checks.filter(c=>c.group===g).map(c=>`<tr><td style="padding:7px 10px;border-bottom:1px solid #eee;font-size:12.5px;color:#333;">${esc(c.name)}${c.note?`<div style="color:#777;font-size:11.5px;margin-top:2px;">${esc(c.note)}</div>`:''}</td><td style="padding:7px 10px;border-bottom:1px solid #eee;text-align:right;white-space:nowrap;">${badge(c.status)}</td></tr>`).join('');
+    return `<div style="font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:1px;margin:14px 0 4px;">${g==='Safety'?'Safety Checks':g}</div><table style="width:100%;border-collapse:collapse;border:1px solid #eee;">${rows}</table>`;
+  }).join('');
+
+  const flushHtml = pairTable([
+    ['Solution', d.solution], ['Amount', d.solAmount?d.solAmount+' L':''],
+    ['Circulated', d.circMin?d.circMin+' min':''], ['Rinsed', d.rinseMin?d.rinseMin+' min':''],
+    ['Solution After Flush', d.afterFlush], ['Inlet Filter', d.filter]
+  ]);
+  const measHtml = pairTable([
+    ['Inlet Water', d.inTemp?d.inTemp+' °C':''], ['Outlet Water', d.outTemp?d.outTemp+' °C':''],
+    ['Temp Rise', d.tempRise?d.tempRise+' °C':''], ['Set Temp', d.setTemp?d.setTemp+' °C':''],
+    ['Flow at Test', d.flow?d.flow+' L/min':''], ['Water Pressure', d.waterPsi?d.waterPsi+' psi':''],
+    ['Static Gas', d.staticGas?d.staticGas+' in. w.c.':''], ['Gas at Max Fire', d.dynGas?d.dynGas+' in. w.c.':''],
+    ['Hardness', d.hardness?d.hardness+' gpg':''], ['Error Codes', d.errorCodes]
+  ]);
+
+  const partsHtml = d.parts.length ? d.parts.map(p=>`<div style="font-size:13px;padding:3px 0;">• ${esc(p.name)}${p.qty?` <span style="color:#888;">× ${esc(p.qty)}</span>`:''}</div>`).join('') : '<span style="color:#bbb;font-size:12px;">None</span>';
+
+  const statusColor = d.unitStatus.startsWith('Shut')?'#fdeaea':(d.unitStatus.startsWith('Operating —')?'#fff3d6':'#e8f5e9');
+  const flagCount = flagged.length + extraFlags.length;
+
+  return `<div style="font-family:Arial,sans-serif;max-width:640px;margin:0 auto;background:#f4f4f2;">
+  <div style="background:#0c1c2c;padding:24px;border-radius:8px 8px 0 0;">
+    <div style="color:#1fb6c9;font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase;">Cal-Can Plumbing &amp; Heating</div>
+    <div style="color:#fff;font-size:20px;font-weight:900;margin-top:6px;">💧 Tankless Water Heater Service</div>
+    <div style="color:#9fb2c2;font-size:12px;margin-top:4px;">Job # ${dash(d.workOrder)} &nbsp;•&nbsp; ${dash(d.date)}</div>
+  </div>
+  <div style="background:linear-gradient(90deg,#1fb6c9,#c17a3d);height:4px;"></div>
+  <div style="background:#fff;padding:22px 24px;">
+
+    <div style="background:${statusColor};border-radius:8px;padding:12px 16px;margin-bottom:6px;">
+      <div style="font-size:10px;color:#777;text-transform:uppercase;letter-spacing:1px;">Unit Status at Departure</div>
+      <div style="font-size:15px;font-weight:800;color:#222;">${dash(d.unitStatus)}</div>
+      <div style="font-size:12px;color:#555;margin-top:3px;">Overall condition: <b>${dash(d.condition)}</b> &nbsp;•&nbsp; ${checked} of ${d.checks.length} items checked &nbsp;•&nbsp; ${flagCount} flagged${failed.length?` (${failed.length} failed)`:''}</div>
+      <div style="font-size:12px;color:#555;margin-top:3px;">Next flush due: <b>${dash(d.nextDue)}</b></div>
+    </div>
+
+    ${head('Customer &amp; Job')}
+    ${box(`<div><b>Customer:</b> ${dash(d.customer)} &nbsp; <b>Phone:</b> ${dash(d.phone)}</div>
+      <div><b>Address:</b> ${dash(d.address)}${d.city?', '+esc(d.city):''}</div>
+      <div><b>Technician:</b> ${dash(d.technician)} &nbsp; <b>Service:</b> ${dash(d.service)}</div>`)}
+
+    ${head('Equipment')}
+    ${box(`<div><b>Make / Model:</b> ${dash(d.make)} / ${dash(d.model)}</div>
+      <div><b>Serial #:</b> ${dash(d.serial)} &nbsp; <b>Age:</b> ${dash(d.age)} &nbsp; <b>Input:</b> ${dash(d.btu)}</div>
+      <div><b>Fuel:</b> ${dash(d.fuel)} &nbsp; <b>Type:</b> ${dash(d.type)}</div>
+      <div><b>Isolation kit:</b> ${dash(d.isoKit)} &nbsp; <b>Recirc:</b> ${dash(d.recirc)} &nbsp; <b>Treatment:</b> ${dash(d.treatment)}</div>
+      <div><b>Location:</b> ${dash(d.unitLocation)}</div>`)}
+
+    ${head('⚠️ Items Needing Attention')}
+    <div style="background:#fff8e1;border-left:3px solid #e0a52a;border-radius:6px;padding:8px 16px;">${flagHtml}</div>
+
+    ${head('Carbon Monoxide')}
+    ${box(`<b>Room:</b> ${d.coRoom?esc(d.coRoom)+' ppm':'—'} &nbsp;&nbsp; <b>Flue (air-free):</b> ${d.coFlue?esc(d.coFlue)+' ppm':'—'}`)}
+
+    ${head('Flush &amp; Descale')}
+    ${flushHtml}
+
+    ${head('Full Checklist')}
+    ${listHtml}
+
+    ${head('Operating Measurements')}
+    ${measHtml}
+
+    ${head('Work Performed')}
+    <div style="font-size:13px;color:#333;white-space:pre-line;">${dash(d.workDone)}</div>
+    ${head('Parts Replaced')}
+    ${partsHtml}
+
+    ${head('Recommendations')}
+    <div style="background:#faf9f7;border-radius:8px;padding:12px 16px;font-size:13px;color:#333;">${d.recs?esc(d.recs):'<span style="color:#bbb;">None specified</span>'}${d.recComments?`<div style="margin-top:8px;white-space:pre-line;">${esc(d.recComments)}</div>`:''}</div>
+
+    ${head('📷 Photos')}
+    <div style="font-size:12.5px;color:#555;">Sent separately via WhatsApp.</div>
+
+    ${head('✍️ Sign-Off')}
+    <p style="font-size:12px;color:#333;margin:4px 0;"><b>Technician:</b> ${dash(d.techName)} — signed ${dash(d.techDate)}</p>
+    <img src="${d.techSig}" style="max-width:220px;border:1px solid #ddd;border-radius:6px;display:block;margin:4px 0 12px;">
+    <p style="font-size:12px;color:#333;margin:4px 0;"><b>Customer:</b> ${dash(d.custName)} — signed ${dash(d.custDate)}</p>
+    <img src="${d.custSig}" style="max-width:220px;border:1px solid #ddd;border-radius:6px;display:block;margin:4px 0;">
+
+    <div style="background:#f5f5f5;padding:10px 14px;border-radius:6px;font-size:11px;color:#888;margin-top:18px;">Submitted: ${new Date().toLocaleString('en-CA')}</div>
+  </div>
+</div>`;
+}
+
+function collectData(){
+  return {
+    customer:v('customer'), address:v('address'), city:v('city'), phone:v('phone'),
+    date:v('date'), workOrder:v('workOrder'), technician:v('technician'),
+    service:activeVals('serviceChips').join(', '),
+    make:v('make'), model:v('model'), serial:v('serial'), age:v('age'), btu:v('btu'), unitLocation:v('unitLocation'),
+    fuel:activeOne('fuelChips'), type:activeOne('typeChips'), isoKit:activeOne('isoKitChips'),
+    recirc:activeOne('recircChips'), treatment:activeOne('treatChips'),
+    coRoom:v('coRoom'), coFlue:v('coFlue'),
+    solution:activeOne('solutionChips'), solAmount:v('solAmount'), circMin:v('circMin'), rinseMin:v('rinseMin'),
+    afterFlush:activeOne('afterGrid'), filter:activeOne('filterGrid'), nextDue:updateNextDue(),
+    checks:collectChecks(),
+    inTemp:v('inTemp'), outTemp:v('outTemp'), tempRise:v('tempRise'), setTemp:v('setTemp'),
+    flow:v('flow'), waterPsi:v('waterPsi'), staticGas:v('staticGas'), dynGas:v('dynGas'),
+    hardness:v('hardness'), errorCodes:v('errorCodes'), warnings:measWarnings(),
+    workDone:v('workDone'),
+    parts:Array.from(document.querySelectorAll('.part-row')).map(r=>({name:r.querySelector('.pt-name').value.trim(),qty:r.querySelector('.pt-qty').value.trim()})).filter(p=>p.name),
+    condition:activeOne('conditionGrid'), unitStatus:activeOne('statusGrid'),
+    recs:activeVals('recChips').join(', '), recComments:v('recComments'),
+    techName:v('techName'), techDate:v('techDate'), techSig:sigData('techSig'),
+    custName:v('custName'), custDate:v('custDate'), custSig:sigData('custSig')
+  };
+}
+
+async function submitReport(){
+  const d = collectData();
+  const statusEl = document.getElementById('statusMsg');
+  const btn = document.querySelector('.submit-btn');
+  btn.disabled = true;
+  statusEl.textContent = 'Submitting...';
+  const html = buildEmailHTML(d);
+  if(html.length > CONFIG.MAX_EMAIL_KB*1024){
+    statusEl.textContent = '⚠️ Report is too large to email. Shorten the notes / comments and try again.';
+    btn.disabled = false;
+    return;
+  }
+  try{
+    await emailjs.send(CONFIG.EMAILJS_SERVICE_ID, CONFIG.EMAILJS_TEMPLATE_ID, {
+      to_email: CONFIG.OFFICE_EMAIL,
+      message: html,
+      job_number: d.workOrder,
+      project_name: d.customer
+    });
+    statusEl.textContent = '✅ Report submitted to the office. Send your photos to WhatsApp.';
+  }catch(err){
+    console.error('EmailJS error:', err);
+    const why = err && (err.text || err.message) ? ' ['+(err.status||'')+' '+(err.text||err.message)+']' : '';
+    statusEl.textContent = '⚠️ Could not send — please try again or contact the office.' + why;
+  }finally{
+    btn.disabled = false;
+  }
+}
+
+['date','techDate','custDate'].forEach(id=>document.getElementById(id).value = localISO(new Date()));
+updateNextDue();
+</script>
+</body>
+</html>
